@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikitha R Portfolio</title>
+<meta name="description" content="Portfolio of Nikitha R, an aspiring Data Analyst: an Excel analysis of data science salaries from 2020 to 2022.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column. Each analysis is text on the left and a to-scale chart on the right, stacking on phones.
+   Colour carries one meaning: the highlight blue is always "Data Analyst". Hatched bars mean fewer than 10 records. */
+:root {
+  --bg: #F4F7F8;
+  --surface: #FFFFFF;
+  --ink: #13232D;
+  --muted: #566872;
+  --line: #DAE2E6;
+  --bar: #A3B5BE;
+  --hi: #0B6E8A;
+  --hi-soft: #DCEFF4;
+  --btn-ink: #FFFFFF;
+  --code-bg: #EAF0F2;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C151A; --surface: #121E25; --ink: #E7EEF1; --muted: #97A9B2;
+    --line: #223540; --bar: #46606D; --hi: #4FB3D1; --hi-soft: #12303B;
+    --btn-ink: #0C151A; --code-bg: #0A1318;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C151A; --surface: #121E25; --ink: #E7EEF1; --muted: #97A9B2;
+  --line: #223540; --bar: #46606D; --hi: #4FB3D1; --hi-soft: #12303B;
+  --btn-ink: #0C151A; --code-bg: #0A1318;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 56px;
+}
+.wrap { max-width: 980px; margin: 0 auto; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--hi); }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--hi); outline-offset: 3px; border-radius: 3px; }
+section[id] { scroll-margin-top: 16px; }
+.eyebrow { font-family: var(--font-data); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.h2 { font-size: clamp(1.35rem, 3vw, 1.7rem); }
+
+/* header */
+header { padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+h1 { font-size: clamp(2.1rem, 5.5vw, 3rem); margin-top: 10px; letter-spacing: -0.01em; }
+.role { color: var(--hi); margin-top: 6px; font-size: 1.1rem; font-weight: 500; }
+.where { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.intro { max-width: 64ch; margin-top: 20px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.btn { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 6px; font-size: 15px; font-weight: 500; text-decoration: none; border: 1px solid var(--hi); }
+.btn.primary { background: var(--hi); color: var(--btn-ink); }
+.btn.ghost { background: transparent; color: var(--hi); }
+nav { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 24px; font-size: 14px; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--hi); text-decoration: underline; }
+
+/* overview */
+.overview { padding-block: 36px 8px; }
+.overview .h2 { margin-top: 8px; }
+.overview .lede { max-width: 68ch; margin-top: 14px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; font-size: 14px; color: var(--muted); }
+.meta b { color: var(--ink); font-weight: 500; }
+.headline { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 28px; border-block: 1px solid var(--line); }
+.headline > div { padding: 18px 20px 18px 0; min-width: 0; }
+.headline > div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+.num { font-family: var(--font-data); font-size: clamp(1.25rem, 3vw, 1.7rem); font-weight: 500; color: var(--hi); letter-spacing: -0.01em; }
+.headline p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+/* dashboard preview */
+.dash { padding-block: 36px; border-bottom: 1px solid var(--line); }
+.dash .h2 { margin-top: 8px; }
+.dash .lede { max-width: 66ch; margin-top: 12px; color: var(--muted); }
+.dash figure { margin: 20px 0 0; }
+.dash img { display: none; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.dash .ph { border: 1.5px dashed var(--bar); border-radius: 6px; padding: 44px 20px; text-align: center; color: var(--muted); background: var(--surface); }
+.dash .ph b { display: block; color: var(--ink); font-weight: 500; margin-bottom: 4px; }
+.dash figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+/* analysis */
+.analysis-head { padding-top: 36px; }
+.finding { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px 44px; padding-block: 32px; border-bottom: 1px solid var(--line); }
+.finding h3 { font-size: 1.2rem; }
+.finding .tag { font-family: var(--font-data); font-size: 12px; color: var(--muted); letter-spacing: .06em; margin-bottom: 8px; display: block; text-transform: uppercase; }
+.finding .says { margin-top: 12px; }
+.finding .caveat { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px 18px 14px; align-self: start; min-width: 0; }
+.chart h4 { margin: 0 0 16px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.row { display: grid; grid-template-columns: 138px minmax(0, 1fr) 112px; align-items: center; gap: 12px; font-size: 14px; }
+.row .lab { min-width: 0; overflow-wrap: anywhere; }
+.track { height: 18px; }
+.bar { height: 100%; background: var(--bar); border-radius: 0 3px 3px 0; min-width: 2px; }
+.bar.da { background: var(--hi); }
+.bar.low, .col .b.low, .sw.low { background: repeating-linear-gradient(135deg, var(--hi) 0 3px, var(--hi-soft) 3px 7px); outline: 1px solid var(--hi); outline-offset: -1px; }
+.val { font-family: var(--font-data); font-size: 13px; text-align: right; white-space: nowrap; }
+.val small { color: var(--muted); font-size: 11px; margin-left: 4px; }
+
+/* column charts */
+.cc { --axis: 46px; padding-top: 22px; }
+.plot { position: relative; height: 230px; margin-left: var(--axis); }
+.grid { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); }
+.grid.zero { border-top-color: var(--muted); }
+.grid span { position: absolute; right: calc(100% + 8px); top: -9px; font-family: var(--font-data); font-size: 11px; color: var(--muted); }
+.cols { position: absolute; inset: 0; display: flex; gap: 14px; padding-inline: 10px; }
+.col { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.col .v { font-family: var(--font-data); font-size: 12px; margin-bottom: 4px; white-space: nowrap; }
+.col .b { width: 100%; max-width: 76px; background: var(--hi); border-radius: 3px 3px 0 0; }
+.cats { display: flex; gap: 14px; padding-inline: 10px; margin: 10px 0 0 var(--axis); }
+.cat { flex: 1; min-width: 0; text-align: center; font-size: 13px; line-height: 1.3; }
+.cat small { display: block; margin-top: 2px; color: var(--muted); font-family: var(--font-data); font-size: 11px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 10px; display: inline-block; }
+.sw.da { background: var(--hi); }
+.sw.other { background: var(--bar); }
+
+/* method, formulas, limits */
+.block { padding-block: 36px; border-bottom: 1px solid var(--line); }
+.block .h2 { margin-top: 8px; margin-bottom: 18px; }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; max-width: 74ch; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.tools span { font-family: var(--font-data); font-size: 12px; border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px; background: var(--surface); }
+.formulas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 26px; }
+.formulas > div { min-width: 0; }
+.formulas h3 { font-size: 1rem; margin-bottom: 6px; }
+.formulas p { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+pre { margin: 0; padding: 14px 16px; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; font-family: var(--font-data); font-size: 13px; line-height: 1.55; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px 44px; }
+.two h3 { font-size: 1.15rem; margin-bottom: 14px; }
+.two ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+
+footer { padding-top: 32px; display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between; align-items: flex-end; }
+footer h2 { font-size: 1.2rem; margin-bottom: 10px; }
+footer .contact { display: grid; gap: 4px; font-size: 15px; }
+footer .src { max-width: 46ch; font-size: 13px; color: var(--muted); }
+.mono { font-family: var(--font-data); font-size: 14px; user-select: all; overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  body { padding-block: 28px 40px; }
+  .finding, .two { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .headline { grid-template-columns: minmax(0, 1fr); }
+  .headline > div, .headline > div + div { padding: 14px 0; border-left: 0; }
+  .headline > div + div { border-top: 1px solid var(--line); }
+  .row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; }
+  .row .lab { grid-column: 1; }
+  .row .val { grid-column: 2; grid-row: 1; }
+  .row .track { grid-column: 1 / -1; grid-row: 2; }
+  .cc { --axis: 40px; }
+  .cols, .cats { gap: 8px; padding-inline: 4px; }
+  .col .v { font-size: 11px; }
+  .chart { padding: 16px 12px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Portfolio</span>
+    <h1>Nikitha R</h1>
+    <p class="role">Aspiring Data Analyst</p>
+    <p class="where">Hyderabad, India</p>
+    <p class="intro">B.Sc. graduate seeking an entry-level Data Analyst role. I have practised data cleaning, Excel formulas, PivotTables and dashboards through an independent salary analysis project, and I am now building my SQL and Python skills.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/Nikitha-coder2026/Data-Science-Salary-Analysis-Excel" target="_blank" rel="noopener">View project on GitHub</a>
+      <a class="btn ghost" href="https://github.com/Nikitha-coder2026" target="_blank" rel="noopener">GitHub profile</a>
+    </div>
+    <nav aria-label="Sections">
+      <a href="#overview">Overview</a><a href="#dashboard">Dashboard</a><a href="#analysis">Analysis</a><a href="#method">Method</a><a href="#limits">Limitations</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="overview" id="overview">
+    <span class="eyebrow">Project · Microsoft Excel</span>
+    <h2 class="h2">Data Science Salary Analysis</h2>
+    <p class="lede">I cleaned the Kaggle Data Science Job Salaries dataset and used PivotTables to answer six salary questions. The analysis looks at 565 cleaned records, with a focus on the 82 Data Analyst records. Each average below is shown with the number of records behind it, and averages based on fewer than 10 records are marked.</p>
+    <div class="meta">
+      <span><b>Data</b> Kaggle, 2020 to 2022</span>
+      <span><b>Records</b> 607 raw, 565 after cleaning</span>
+      <span><b>Tool</b> Microsoft Excel</span>
+    </div>
+    <div class="headline">
+      <div><div class="num">$90,090</div><p>Average Data Analyst salary (82 records), the lowest of the seven titles with more than 10 records</p></div>
+      <div><div class="num">$54K → $112K</div><p>Data Analyst average pay from entry level to senior level</p></div>
+      <div><div class="num">$96,247</div><p>Average for fully remote Data Analysts, about 10% above on-site ($87,457)</p></div>
+    </div>
+  </section>
+
+  <section class="dash" id="dashboard">
+    <span class="eyebrow">Excel dashboard</span>
+    <h2 class="h2">Dashboard preview</h2>
+    <p class="lede">The six charts below were first built as PivotCharts and collected on a single Excel dashboard sheet.</p>
+    <figure>
+      <img id="dashImg" src="dashboard.png" alt="Screenshot of the Excel dashboard showing the six salary charts">
+      <div class="ph" id="dashPh"><b>Dashboard screenshot coming soon</b>The preview of the Excel dashboard will appear here.</div>
+      <figcaption>Source: Excel workbook for this project.</figcaption>
+    </figure>
+  </section>
+
+  <div class="analysis-head" id="analysis">
+    <span class="eyebrow">Analysis</span>
+    <h2 class="h2" style="margin-top:8px">Six salary questions</h2>
+  </div>
+
+  <section class="finding">
+    <div>
+      <span class="tag">1 · Job title</span>
+      <h3>Salary by Job Title</h3>
+      <p class="says">Among the seven titles with more than 10 records, Data Analyst has the lowest average pay: $90,090 across 82 records. Data Architects average about $177,900, nearly double. Data Engineers ($109,750) and Data Scientists ($103,336) fall in between.</p>
+      <p class="caveat">Titles with 10 or fewer records are left out. Data Analytics Lead tops the unfiltered list at $405,000, but it is a single record.</p>
+    </div>
+    <div class="chart">
+      <h4>Average salary (USD) by job title, titles with more than 10 records</h4>
+      <ul class="rows" id="c1"></ul>
+      <div class="legend"><span><i class="sw da"></i>Data Analyst</span><span><i class="sw other"></i>Other titles</span></div>
+    </div>
+  </section>
+
+  <section class="finding">
+    <div>
+      <span class="tag">2 · Experience</span>
+      <h3>Salary by Experience Level</h3>
+      <p class="says">Data Analyst pay rises from $53,961 at entry level to $72,188 at mid level and $111,964 at senior level. Senior analysts earn about twice as much as entry-level analysts.</p>
+      <p class="caveat">Executive has only 2 records, so it is shown but not interpreted.</p>
+    </div>
+    <div class="chart">
+      <h4>Data Analyst average salary (USD) by experience level</h4>
+      <div id="c2"></div>
+      <div class="legend"><span><i class="sw da"></i>10 or more records</span><span><i class="sw low"></i>Fewer than 10 records</span></div>
+    </div>
+  </section>
+
+  <section class="finding">
+    <div>
+      <span class="tag">3 · Work arrangement</span>
+      <h3>Salary by Work Arrangement</h3>
+      <p class="says">Fully remote Data Analysts averaged $96,247 (57 records), about $8,800 or 10% more than on-site analysts at $87,457 (19 records).</p>
+      <p class="caveat">Hybrid averaged $39,928 but has only 6 records, so it is not reliable. This shows a link, not a cause: remote roles may pay more partly because of where the companies are based, which the location chart looks at.</p>
+    </div>
+    <div class="chart">
+      <h4>Data Analyst average salary (USD) by work arrangement</h4>
+      <div id="c3"></div>
+      <div class="legend"><span><i class="sw da"></i>10 or more records</span><span><i class="sw low"></i>Fewer than 10 records</span></div>
+    </div>
+  </section>
+
+  <section class="finding">
+    <div>
+      <span class="tag">4 · Company size</span>
+      <h3>Salary by Company Size</h3>
+      <p class="says">Data Analysts at medium-sized companies averaged $96,777 (62 records), the highest of the three groups. Large companies averaged $81,778 (13 records) and small companies $46,296 (7 records). A bigger company did not mean higher pay in this data.</p>
+      <p class="caveat">Medium companies make up 62 of the 82 records, so the groups are very unevenly sized. The small-company figure has too few records to be reliable.</p>
+    </div>
+    <div class="chart">
+      <h4>Data Analyst average salary (USD) by company size</h4>
+      <div id="c4"></div>
+      <div class="legend"><span><i class="sw da"></i>10 or more records</span><span><i class="sw low"></i>Fewer than 10 records</span></div>
+    </div>
+  </section>
+
+  <section class="finding">
+    <div>
+      <span class="tag">5 · Year</span>
+      <h3>Salary Trends by Year</h3>
+      <p class="says">Average Data Analyst pay rose from $45,547 in 2020 to $79,505 in 2021 and $98,568 in 2022.</p>
+      <p class="caveat">The 2020 figure is based on 7 records, and 58 of the 82 records come from 2022. Read the trend as a direction, not an exact growth rate.</p>
+    </div>
+    <div class="chart">
+      <h4>Data Analyst average salary (USD) by year</h4>
+      <div id="c5"></div>
+      <div class="legend"><span><i class="sw da"></i>10 or more records</span><span><i class="sw low"></i>Fewer than 10 records</span></div>
+    </div>
+  </section>
+
+  <section class="finding">
+    <div>
+      <span class="tag">6 · Company location</span>
+      <h3>Salary by Company Location</h3>
+      <p class="says">Data Analysts at US companies averaged $107,119 (58 records), well above Canada ($77,441, 7 records) and the United Kingdom ($50,876, 5 records). Most of the data comes from the US.</p>
+      <p class="caveat">India has only 1 record ($6,072), so no conclusion can be drawn about Indian salaries. Every location other than the US has fewer than 10 records. Figures are in USD and are not adjusted for cost of living.</p>
+    </div>
+    <div class="chart">
+      <h4>Data Analyst average salary (USD) by company location</h4>
+      <ul class="rows" id="c6"></ul>
+      <div class="legend"><span><i class="sw da"></i>10 or more records</span><span><i class="sw low"></i>Fewer than 10 records</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="method">
+    <span class="eyebrow">Method</span>
+    <h2 class="h2">How I did the analysis</h2>
+    <ol class="steps">
+      <li>Imported the Kaggle Data Science Job Salaries dataset into Microsoft Excel.</li>
+      <li>Removed the unnecessary index column.</li>
+      <li>Removed 42 duplicate records, reducing the dataset from 607 to 565 records.</li>
+      <li>Converted the cleaned dataset into an Excel Table.</li>
+      <li>Used nested IF formulas to convert experience codes (EN, MI, SE, EX) into Entry, Mid, Senior and Executive.</li>
+      <li>Used IF, SEARCH and ISNUMBER to add a Job Category column that groups job titles by keyword.</li>
+      <li>Created PivotTables using Average and Count.</li>
+      <li>Analysed six salary questions.</li>
+      <li>Created charts and an Excel dashboard.</li>
+      <li>Documented the key findings and limitations.</li>
+    </ol>
+    <div class="tools"><span>Excel Tables</span><span>Remove Duplicates</span><span>Nested IF</span><span>SEARCH</span><span>ISNUMBER</span><span>PivotTables</span><span>PivotCharts</span><span>Excel dashboard</span></div>
+
+    <div class="formulas">
+      <div>
+        <h3>Experience level</h3>
+        <p>A nested IF converts each experience code into a readable label.</p>
+<pre>=IF(B2="EN","Entry",
+   IF(B2="MI","Mid",
+   IF(B2="SE","Senior","Executive")))</pre>
+      </div>
+      <div>
+        <h3>Job category</h3>
+        <p>IF, SEARCH and ISNUMBER check whether a job title contains a keyword.</p>
+<pre>=IF(ISNUMBER(SEARCH("analyst",D2)),"Data Analyst",
+   IF(ISNUMBER(SEARCH("scientist",D2)),"Data Scientist",
+   IF(ISNUMBER(SEARCH("engineer",D2)),"Data Engineer",
+   IF(ISNUMBER(SEARCH("machine learning",D2)),"Machine Learning Engineer","Other"))))</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="limits">
+    <span class="eyebrow">Limitations and next steps</span>
+    <h2 class="h2">What to keep in mind</h2>
+    <div class="two">
+      <div>
+        <h3>Limitations</h3>
+        <ul>
+          <li>The data covers 2020 to 2022 and is weighted towards US companies, so it does not describe entry-level pay in India today.</li>
+          <li>Salaries are in USD as reported in the dataset and are not adjusted for cost of living or inflation.</li>
+          <li>Questions 2 to 6 look only at Data Analysts. Groups with fewer than 10 records are marked with hatched bars and should not be over-read.</li>
+          <li>The results show associations, not causes.</li>
+          <li>The Job Category column is a rough keyword grouping. The charts use the exact job title, experience, work arrangement, company size, year and company location fields.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Future improvements</h3>
+        <ul>
+          <li>Repeat the same six questions in SQL.</li>
+          <li>Repeat the analysis in Python with pandas.</li>
+          <li>Build an interactive dashboard in Power BI.</li>
+        </ul>
+        <p style="margin-top:14px;font-size:14px;color:var(--muted)">These are planned next steps. They are not part of the completed project.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="contact">
+      <h2>Contact</h2>
+      <span>Nikitha R · Hyderabad, India</span>
+      <span class="mono">nikitha.r.codes@gmail.com</span>
+      <span>GitHub: <a href="https://github.com/Nikitha-coder2026" target="_blank" rel="noopener">github.com/Nikitha-coder2026</a></span>
+      <span>Project: <a href="https://github.com/Nikitha-coder2026/Data-Science-Salary-Analysis-Excel" target="_blank" rel="noopener">Data-Science-Salary-Analysis-Excel</a></span>
+    </div>
+    <p class="src">Data source: Kaggle Data Science Job Salaries dataset (2020 to 2022). Analysis and charts by Nikitha R.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var usd = function (n) { return "$" + n.toLocaleString("en-US"); };
+  var kfmt = function (n) { return n === 0 ? "$0" : "$" + (n / 1000) + "K"; };
+
+  /* Figures taken from the pivot tables in the Excel workbook. Row = [label, average salary in USD, records]. */
+  var data = {
+    c1: [["Data Architect", 177874, 11], ["Data Science Manager", 158328, 12], ["Data Engineer", 109750, 121],
+         ["Research Scientist", 109020, 16], ["Data Scientist", 103336, 130], ["Machine Learning Engineer", 101165, 39],
+         ["Data Analyst", 90090, 82]],
+    c2: [["Entry", 53961, 12], ["Mid", 72188, 28], ["Senior", 111964, 40], ["Executive", 120000, 2]],
+    c3: [["On-site", 87457, 19], ["Hybrid", 39928, 6], ["Fully remote", 96247, 57]],
+    c4: [["Small", 46296, 7], ["Medium", 96777, 62], ["Large", 81778, 13]],
+    c5: [["2020", 45547, 7], ["2021", 79505, 17], ["2022", 98568, 58]],
+    c6: [["United States", 107119, 58], ["Canada", 77441, 7], ["United Kingdom", 50876, 5], ["Greece", 32313, 3],
+         ["Spain", 29098, 3], ["France", 52931, 2], ["Germany", 63831, 1], ["India", 6072, 1], ["Nigeria", 10000, 1], ["Pakistan", 8000, 1]]
+  };
+  var titles = { c1: "Average salary by job title", c2: "Data Analyst average salary by experience level", c3: "Data Analyst average salary by work arrangement",
+                 c4: "Data Analyst average salary by company size", c5: "Data Analyst average salary by year", c6: "Data Analyst average salary by company location" };
+
+  function describe(id) {
+    return titles[id] + ": " + data[id].map(function (r) { return r[0] + " " + usd(r[1]) + " from " + r[2] + (r[2] === 1 ? " record" : " records"); }).join("; ") + ".";
+  }
+
+  function hbars(id, highlightLast) {
+    var el = document.getElementById(id), rows = data[id];
+    var max = Math.max.apply(null, rows.map(function (r) { return r[1]; }));
+    el.setAttribute("role", "img"); el.setAttribute("aria-label", describe(id));
+    rows.forEach(function (r, i) {
+      var cls = "bar";
+      if (highlightLast) { if (i === rows.length - 1) cls += " da"; }
+      else { cls += r[2] < 10 ? " low" : " da"; }
+      var li = document.createElement("li"); li.className = "row";
+      li.innerHTML = '<span class="lab">' + r[0] + '</span>' +
+        '<span class="track"><div class="' + cls + '" style="width:' + (r[1] / max * 100).toFixed(1) + '%"></div></span>' +
+        '<span class="val">' + usd(r[1]) + '<small>n=' + r[2] + '</small></span>';
+      el.appendChild(li);
+    });
+  }
+
+  function columns(id) {
+    var el = document.getElementById(id), rows = data[id];
+    var max = Math.max.apply(null, rows.map(function (r) { return r[1]; }));
+    var step = [10000, 20000, 25000, 50000].filter(function (s) { return max / s <= 5; })[0] || 50000;
+    var top = Math.ceil(max / step) * step, grid = "", cols = "", cats = "";
+    for (var t = 0; t <= top; t += step) {
+      grid += '<div class="grid' + (t === 0 ? ' zero' : '') + '" style="bottom:' + (t / top * 100) + '%"><span>' + kfmt(t) + '</span></div>';
+    }
+    rows.forEach(function (r) {
+      cols += '<div class="col"><span class="v">' + usd(r[1]) + '</span><div class="b' + (r[2] < 10 ? ' low' : '') + '" style="height:' + (r[1] / top * 100).toFixed(1) + '%"></div></div>';
+      cats += '<div class="cat">' + r[0] + '<small>n=' + r[2] + '</small></div>';
+    });
+    el.innerHTML = '<div class="cc"><div class="plot">' + grid + '<div class="cols">' + cols + '</div></div><div class="cats">' + cats + '</div></div>';
+    el.setAttribute("role", "img"); el.setAttribute("aria-label", describe(id));
+  }
+
+  hbars("c1", true); columns("c2"); columns("c3"); columns("c4"); columns("c5"); hbars("c6", false);
+
+  /* Show the dashboard screenshot only if dashboard.png sits next to this page. */
+  var img = document.getElementById("dashImg"), ph = document.getElementById("dashPh");
+  function showImg() { img.style.display = "block"; ph.style.display = "none"; }
+  if (img.complete && img.naturalWidth > 0) { showImg(); } else { img.addEventListener("load", showImg); }
+})();
+</script>
+
+</body>
+</html>
